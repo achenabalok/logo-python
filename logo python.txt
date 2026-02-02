@@ -1,0 +1,21 @@
+from PIL import Image, ImageDraw, ImageFont
+
+def create_logo(text, filename="logo.png"):
+    # Create a canvas with a transparent background
+    img = Image.new('RGBA', (500, 500), (255, 255, 255, 0))
+    draw = ImageDraw.Draw(img)
+
+    # Draw a stylish circle/ring
+    draw.ellipse([50, 50, 450, 450], outline="#6C63FF", width=20)
+    
+    # Draw a secondary accent shape
+    draw.rectangle([200, 30, 300, 100], fill="#FF6584")
+
+    # Add text (Note: You may need a .ttf file path for custom fonts)
+    # For now, we'll use basic styling
+    draw.text((250, 250), text, fill="#333", anchor="mm", font_size=60)
+
+    img.save(filename)
+    print(f"Logo saved as {filename}")
+
+create_logo("GEMINI")
